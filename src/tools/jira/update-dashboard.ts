@@ -5,12 +5,13 @@ import { Logger } from '../../utils/logger.js';
 import { Tools, Config } from '../../utils/mcp-helpers.js';
 
 const logger = Logger.getLogger('JiraTools:updateDashboard');
+const sharePermissionSchema = z.record(z.unknown()).describe('Jira share permission object');
 
 export const updateDashboardSchema = z.object({
   dashboardId: z.string().describe('Dashboard ID'),
   name: z.string().optional().describe('Dashboard name'),
   description: z.string().optional().describe('Dashboard description'),
-  sharePermissions: z.array(z.any()).optional().describe('Share permissions array')
+  sharePermissions: z.array(sharePermissionSchema).optional().describe('Share permissions array')
 });
 
 type UpdateDashboardParams = z.infer<typeof updateDashboardSchema>;
